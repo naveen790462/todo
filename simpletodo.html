@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo application</title>
+</head>
+<body>
+    <h2>TO DO LIST</h2>
+    
+    <div>
+    <input id="addtask" type="text">
+    <button id="submit">add task </button>
+    </div>
+    <ul id="todolist"></ul>
+
+    <h3>Completed</h3>
+    <ul id="donelist"></ul>
+</body>
+<script >
+    let submit=document.getElementById('submit');
+    let addtask=document.getElementById('addtask');
+    let todolist=document.getElementById('todolist');
+    let donelist=document.getElementById('donelist');
+    let list=new Array();
+
+    submit.addEventListener('click',(event)=>{
+        if(addtask.value !=''){
+
+        
+        list.push(addtask.value);
+        todolist.innerHTML+='<li id="'+(list.length-1)+'"><button onclick="complete('+(list.length-1)+')">'+addtask.value+'</button></li>';
+        addtask.value='';
+    }
+    } );
+
+    function complete(id){
+        donelist.innerHTML+='<li>'+list[id]+'</li>';
+        document.getElementById(id).style.display="none";
+    }
+</script>
+</html>
